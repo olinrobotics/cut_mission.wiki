@@ -1,5 +1,6 @@
 # Pathing Node
-This node is a ros service. It has two parts, both taking in waypoints. The get current twist part outputs a twist message that tells what direction the tractor should go to follow the line of the two waypoints. The second part, check arrival, outputs a boolean of whether the tractor has arrived at the destined waypoint.
+This node supports two ROS services for dealing with waypoints. 
+## It has two parts, both taking in waypoints. The get current twist part outputs a twist message that tells what direction the tractor should go to follow the line of the two waypoints. The second part, check arrival, outputs a boolean of whether the tractor has arrived at the destined waypoint.
 To use the service, follow the directions below:
 ## Python
 First you will need to import the services.
@@ -29,6 +30,11 @@ except rospy.ServiceException, e:
     print "Service call failed: %s"%e
 ```
 ## C++
+In the header file you need to declare the service variables.
+```c++
+cut_mission::CheckArrival      arrive_srv;
+cut_mission::GetCurrTwist      twist_srv;
+```
 First you will need to import the services, and initialize the services
 ```c++
 #include <cut_mission/CheckArrival.h>
@@ -36,13 +42,10 @@ First you will need to import the services, and initialize the services
 ```
 In the initialization:
 ```c++
-Class::Class()
-: twist_client   (n.serviceClient<cut_mission::GetCurrTwist>("getCurrentTwist"))
-, arrive_client  (n.serviceClient<cut_mission::CheckArrival>("checkArrival"))
-{
+twist_client = n.serviceClient<cut_mission::GetCurrTwist>("getCurrentTwist")
+arrive_client = n.serviceClient<cut_mission::CheckArrival>("checkArrival")
 ros::service::waitForService("getCurrentTwist");
 ros::service::waitForService("checkArrival");
-}
 ```
 ### Check Arrival
 The following will return the boolean response.arrived. Note: response.arrived is a ROS Bool, not a python bool.
