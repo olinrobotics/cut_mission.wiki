@@ -25,3 +25,4 @@ waypoint2:
   forward: {data: false}
   autocontinue: {data: false}"
 ```
+Alternatively, once you get to type /waypoints, you can hit tab twice to have the terminal autofill the information. Just make sure the label has p2p in it.
