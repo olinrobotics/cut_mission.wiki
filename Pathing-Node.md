@@ -1,10 +1,11 @@
-# Pathing Node
+# Information
 This node supports two ROS services for dealing with waypoints. 
 ## Check Arrival
 Check Arrival takes in two waypoint messages, a custom message in this package. It outputs a boolean of whether the tractor has arrived at the destined waypoint. 
 ## Get Current Twist
 Get Current Twist also takes in two waypoint messages described in this package. It outputs a twist message that tells what direction and spee the tractor should go to follow the line of the two waypoints. It consistently goes at 3/4 full speed and slows down when it gets within about five meters of the goal. 
 To use the service, follow the directions below:
+# How to Use
 ## Python
 First you will need to import the services.
 ```python
