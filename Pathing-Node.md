@@ -7,7 +7,9 @@ Get Current Twist also takes in two waypoint messages described in this package.
 To use the service, follow the directions below:
 # How to Use
 ## Python
-You can find a Python example in the [P2P Behavior](https://github.com/olinrobotics/cut_mission/blob/master/scripts/P2PBehavior.py)
+You can find a Python example in the [P2P Behavior](https://github.com/olinrobotics/cut_mission/blob/master/scripts/P2PBehavior.py).
+
+
 First you will need to import the services.
 ```python
 from cut_mission.srv import *
