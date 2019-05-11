@@ -6,6 +6,10 @@ Check Arrival takes in two waypoint messages, a custom message in this package. 
 Get Current Twist also takes in two waypoint messages described in this package. It outputs a twist message that tells what direction and spee the tractor should go to follow the line of the two waypoints. It consistently goes at 3/4 full speed and slows down when it gets within about five meters of the goal. 
 To use the service, follow the directions below:
 # How to Use
+To use with either python or c++, you will need to run the behavior:
+```
+rosrun cut_mission Pathing.py
+```
 ## Python
 You can find a Python example in the [P2P Behavior](https://github.com/olinrobotics/cut_mission/blob/master/scripts/P2PBehavior.py).
 
