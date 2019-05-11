@@ -26,7 +26,6 @@ except rospy.ServiceException, e:
     print "Service call failed: %s"%e
 ```
 ### Get Current Twist
-You can find a C++ example in the [Scan Behavior](https://github.com/olinrobotics/cut_mission/tree/master/src/ScanBehavior).
 This will return the Twist message for the tractor.
 ```python
 rospy.wait_for_service('getCurrentTwist')
@@ -38,6 +37,8 @@ except rospy.ServiceException, e:
     print "Service call failed: %s"%e
 ```
 ## C++
+You can find a C++ example in the [Scan Behavior](https://github.com/olinrobotics/cut_mission/tree/master/src/ScanBehavior).
+
 In the header file you need to declare the service variables.
 ```c++
 cut_mission::CheckArrival      arrive_srv;
