@@ -36,8 +36,9 @@ First you will need to import the services, and initialize the services
 ```
 In the initialization:
 ```c++
-Class::Class()twist_client   (n.serviceClient<cut_mission::GetCurrTwist>("getCurrentTwist"))
-arrive_client  (n.serviceClient<cut_mission::CheckArrival>("checkArrival"))
+Class::Class()
+: twist_client   (n.serviceClient<cut_mission::GetCurrTwist>("getCurrentTwist"))
+, arrive_client  (n.serviceClient<cut_mission::CheckArrival>("checkArrival"))
 ros::service::waitForService("getCurrentTwist");
 ros::service::waitForService("checkArrival");
 ```
